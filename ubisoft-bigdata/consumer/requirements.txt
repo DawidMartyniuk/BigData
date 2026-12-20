@@ -1,0 +1,2 @@
+kafka-python==3.0.13
+boto3==1.35.99

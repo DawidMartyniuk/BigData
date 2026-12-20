@@ -1,4 +1,7 @@
 services:
+  # =========================================================
+  # 3.2. TRANSPORT DANYCH - APACHE KAFKA (KRaft) + INIT + UI
+  # =========================================================
   kafka:
     image: apache/kafka:4.4.0
     container_name: ubisoft-kafka
@@ -17,16 +20,86 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 3
     volumes:
       - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     restart: unless-stopped
 
+  kafka-init:
+    image: apache/kafka:4.4.0
+    container_name: ubisoft-kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic ubisoft.players.history --partitions 3 --replication-factor 1 --config retention.ms=604800000 &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic ubisoft.players.live --partitions 3 --replication-factor 1 --config retention.ms=604800000 &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic ubisoft.store.metadata --partitions 3 --replication-factor 1 --config retention.ms=604800000 &&
+      echo 'Topiki Kafki utworzone pomyślnie:' &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list
+      "
+    restart: "no"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: ubisoft-kafka-ui
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "ubisoft-local"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka:29092"
+    restart: unless-stopped
+
+  # =========================================================
+  # 3.3. ROZPROSZONY MAGAZYN OBIEKTOWY S3 - RUSTFS
+  # =========================================================
+  rustfs-perms:
+    image: alpine:3.20
+    container_name: ubisoft-rustfs-perms
+    command: ["sh", "-c", "chown -R 10001:10001 /data"]
+    volumes:
+      - rustfs_data:/data
+    restart: "no"
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: ubisoft-rustfs
+    depends_on:
+      rustfs-perms:
+        condition: service_completed_successfully
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      RUSTFS_ACCESS_KEY: "ubisoftadmin"
+      RUSTFS_SECRET_KEY: "ubisoftsecret123"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+    volumes:
+      - rustfs_data:/data
+    restart: unless-stopped
+
+  # =========================================================
+  # 3.1. POZYSKIWANIE DANYCH - PRODUCENT STEAM -> KAFKA
+  # =========================================================
   steam-producer:
     build:
       context: ./producer
     container_name: ubisoft-steam-producer
     depends_on:
-      - kafka
+      kafka-init:
+        condition: service_completed_successfully
     environment:
       KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
       TOPIC_PLAYERS_LIVE: "ubisoft.players.live"
@@ -43,5 +116,70 @@ services:
       - ./data:/app/data
     restart: unless-stopped
 
+  # =========================================================
+  # 3.2 & 3.4. KONSUMENT KAFKA -> WARSTWA BRONZE W RUSTFS
+  # =========================================================
+  bronze-consumer:
+    build:
+      context: ./consumer
+    container_name: ubisoft-bronze-consumer
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      rustfs:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      KAFKA_GROUP_ID: "ubisoft-bronze-writer"
+      S3_ENDPOINT_URL: "http://rustfs:9000"
+      S3_ACCESS_KEY: "ubisoftadmin"
+      S3_SECRET_KEY: "ubisoftsecret123"
+      BRONZE_BUCKET: "bronze"
+      BATCH_SIZE: "1000"
+      FLUSH_INTERVAL_SECONDS: "15"
+      LOG_LEVEL: "INFO"
+    restart: unless-stopped
+
+  # =========================================================
+  # 3.6. PRZETWARZANIE DANYCH - KLASTER APACHE SPARK
+  # =========================================================
+  spark-master:
+    build:
+      context: ./spark
+    container_name: ubisoft-spark-master
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8081:8080"
+      - "7077:7077"
+      - "4040:4040"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      S3_ENDPOINT_URL: "http://rustfs:9000"
+      S3_ACCESS_KEY: "ubisoftadmin"
+      S3_SECRET_KEY: "ubisoftsecret123"
+    volumes:
+      - ./spark/jobs:/opt/spark/jobs
+    restart: unless-stopped
+
+  spark-worker:
+    build:
+      context: ./spark
+    container_name: ubisoft-spark-worker
+    hostname: spark-worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    depends_on:
+      - spark-master
+    ports:
+      - "8082:8081"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2G"
+    volumes:
+      - ./spark/jobs:/opt/spark/jobs
+    restart: unless-stopped
+
 volumes:
   kafka_data:
+  rustfs_data:

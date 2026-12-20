@@ -1,0 +1,21 @@
+login:
+ubisoftadmin
+hasło:
+ubisoftsecret123
+
+4. Analiza danych i wyprowadzenie wniosków
+Na podstawie zgromadzonych danych należy przeprowadzić samodzielną analizę wybranej dziedziny.
+Student ma pełną dowolność w wyborze analizowanych zagadnień. Powinien jednak wykazać, że potrafi wyciągnąć wartościowe informacje ze zgromadzonych danych.
+Przykładowe kierunki analiz:
+Meteorologia:
+średnie, minimalne i maksymalne temperatury w poszczególnych dniach;
+sumy opadów w określonych okresach;
+analiza zmian temperatury w czasie;
+identyfikacja trendów i anomalii;
+porównanie wyników z danymi historycznymi;
+porównanie warunków pogodowych w różnych lokalizacjach.
+W miarę możliwości należy również wykorzystać dane historyczne, aby porównać bieżące obserwacje z dłuższym okresem.
+Jakość skomplikowania i ciekawość analiz będzie przedmiotem oceny. Proszę postarać się o kilka statystyk. 
+5. Konteneryzacja i uruchomienie środowiska
+Wszystkie komponenty infrastruktury powinny być uruchamiane za pomocą Docker / Docker Compose.
+Projekt powinien umożliwiać odtworzenie całego środowiska na innym komputerze.
