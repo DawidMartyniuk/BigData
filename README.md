@@ -3,7 +3,7 @@ Zainstalowany Git oraz Docker Desktop (włączony — zielona ikonka silnika w l
 
 Krok 1. Pobranie projektu:
 
-git clone <TUTAJ_WKLEJ_LINK_DO_TWOJEGO_REPO>
+git clone <(https://github.com/DawidMartyniuk/BigData.git)>
 cd ubisoft-bigdata
 
 Krok 2. Uruchomienie całej infrastruktury (Kafka, Kafka UI, RustFS, Spark, Producent, Konsument):
