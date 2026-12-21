@@ -180,6 +180,26 @@ services:
       - ./spark/jobs:/opt/spark/jobs
     restart: unless-stopped
 
+ # =========================================================
+  # 4. ANALIZA DANYCH I WYKRESY POD PREZENTACJĘ (ON-DEMAND)
+  # =========================================================
+  analytics:
+    build:
+      context: ./analytics
+    container_name: ubisoft-analytics
+    profiles: ["analytics"]
+    depends_on:
+      rustfs:
+        condition: service_started
+    environment:
+      S3_ENDPOINT_URL: "http://rustfs:9000"
+      S3_ACCESS_KEY: "ubisoftadmin"
+      S3_SECRET_KEY: "ubisoftsecret123"
+      REPORTS_DIR: "/app/reports"
+    volumes:
+      - ./reports:/app/reports
+    restart: "no"
+
 volumes:
   kafka_data:
   rustfs_data:

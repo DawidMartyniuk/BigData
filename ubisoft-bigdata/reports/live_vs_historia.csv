@@ -1,0 +1,22 @@
+appid,game_name,franchise,live_players,live_observed_ts,all_time_peak,hist_avg_peak,history_from_date,pct_of_all_time_peak,ratio_vs_hist_avg,is_free,currency,final_price,discount_percent,is_on_sale,metacritic_score
+220240,Far Cry 3,Far_Cry,725,2026-12-21 00:01:12.673523,23042,2479.03,2012-11-01,3.15,0.29,False,PLN,15.98,80,True,88.0
+242050,Assassin's Creed IV Black Flag,Assassins_Creed,264,2026-12-21 00:01:08.801914,15996,1836.92,2013-11-01,1.65,0.14,False,PLN,159.9,0,False,
+289650,Assassin's Creed Unity,Assassins_Creed,660,2026-12-21 00:01:08.267250,9232,1488.92,2014-11-01,7.15,0.44,False,PLN,29.97,75,True,
+298110,Far Cry 4,Far_Cry,1000,2026-12-21 00:01:12.094010,16946,2379.89,2014-08-01,5.9,0.42,False,PLN,23.98,80,True,80.0
+304390,For Honor,For_Honor,3263,2026-12-21 00:01:13.812694,216499,7288.65,2017-02-01,1.51,0.45,False,PLN,17.98,85,True,76.0
+359550,Tom Clancy's Rainbow Six Siege,Tom_Clancys,80137,2026-12-21 00:01:03.404547,200476,87993.45,2015-12-01,39.97,0.91,True,FREE,0.0,0,False,
+365590,Tom Clancy's The Division,Tom_Clancys,472,2026-12-21 00:01:04.578186,113877,4041.17,2016-03-01,0.41,0.12,False,PLN,23.98,80,True,
+368500,Assassin's Creed Syndicate,Assassins_Creed,351,2026-12-21 00:01:09.334818,3634,908.2,2015-11-01,9.66,0.39,False,PLN,39.97,75,True,74.0
+371660,Far Cry Primal,Far_Cry,446,2026-12-21 00:01:13.222434,14702,1058.96,2016-03-01,3.03,0.42,False,PLN,29.97,75,True,74.0
+447040,Watch_Dogs 2,Watch_Dogs,833,2026-12-21 00:01:14.364460,18061,3982.46,2016-11-01,4.61,0.21,False,PLN,37.48,85,True,
+460930,Tom Clancy's Ghost Recon Wildlands,Tom_Clancys,1872,2026-12-21 00:01:05.180414,45663,4957.89,2017-03-01,4.1,0.38,False,PLN,39.98,80,True,
+552520,Far Cry 5,Far_Cry,2077,2026-12-21 00:01:10.997647,92377,6573.3,2018-03-01,2.25,0.32,False,PLN,37.48,85,True,
+582160,Assassin's Creed Origins,Assassins_Creed,1469,2026-12-21 00:01:07.129208,41541,4299.59,2017-10-01,3.54,0.34,False,PLN,37.48,85,True,
+812140,Assassin's Creed Odyssey,Assassins_Creed,3368,2026-12-21 00:01:06.586588,61984,9846.3,2018-10-01,5.43,0.34,False,PLN,49.98,80,True,
+916440,Anno 1800,Anno,1642,2026-12-21 00:01:14.968205,25214,3865.27,2019-04-01,6.51,0.42,False,PLN,62.47,75,True,81.0
+2208920,Assassin's Creed Valhalla,Assassins_Creed,5253,2026-12-21 00:01:07.686223,18955,4533.16,2022-12-01,27.71,1.16,False,PLN,24.99,90,True,
+2221490,Tom Clancy's The Division 2,Tom_Clancys,5999,2026-12-21 00:01:04.019794,27482,7479.09,2023-01-01,21.83,0.8,False,PLN,29.97,75,True,84.0
+2231380,Tom Clancy's Ghost Recon Breakpoint,Tom_Clancys,1624,2026-12-21 00:01:06.001538,20923,3874.04,2023-01-01,7.76,0.42,False,PLN,49.98,80,True,
+2369390,Far Cry 6,Far_Cry,1240,2026-12-21 00:01:11.545715,19996,6289.11,2023-05-01,6.2,0.2,False,PLN,62.47,75,True,
+3035570,Assassin's Creed Mirage,Assassins_Creed,413,2026-12-21 00:01:09.888467,7837,744.36,2024-10-01,5.27,0.55,False,PLN,59.97,70,True,
+3159330,Assassin's Creed Shadows,Assassins_Creed,1885,2026-12-21 00:01:10.429410,64627,4523.59,2025-03-01,2.92,0.42,False,PLN,115.96,60,True,
